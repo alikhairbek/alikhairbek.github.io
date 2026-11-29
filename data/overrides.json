@@ -1,0 +1,21 @@
+{
+  "_how_to_use": "Corrections applied on top of ORCID and Crossref, keyed by DOI (lower case). Any field of a publication can be replaced; \"hide\": true removes the entry from the page.",
+  "10.1039/d6dt01228k": {
+    "note": "Crossref drops the asterisk of Cp*",
+    "title": "Ligand-dependent electronic structure, bonding, and optical properties of M(L)(CO)<sub>2</sub> complexes (L = acac, Cp, Cp*; M = Fe, Co, Ni, Ru, Rh, Pd, Os, Ir, Pt): a systematic DFT/TD-DFT study"
+  },
+  "10.5772/intechopen.91571": {
+    "note": "This is the edited book that contains the chapter 10.5772/intechopen.93955, not a work of its own",
+    "hide": true
+  },
+  "10.22541/au.158162245.57070000": {
+    "journal": "Authorea"
+  },
+  "10.22541/au.158162245.57070000/v2": {
+    "journal": "Authorea"
+  },
+  "mechanism of copper(i)-catalyzed cycloaddition of azides to terminal alkynes: a quantum mechanical investigation": {
+    "note": "No DOI; ORCID spells the journal name with a stray hyphen",
+    "journal": "Tishreen University Journal, Basic Sciences Series"
+  }
+}

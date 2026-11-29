@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali A. Khairbek, Computational Chemist</title>
+<meta name="description" id="metaDesc" content="Research page of Dr Ali A. Khairbek: density functional theory of reaction mechanisms, actinide and coordination chemistry, and machine learning with guaranteed uncertainty. Publications, videos and code.">
+<link rel="canonical" href="https://alikhairbek.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ali A. Khairbek, Computational Chemist">
+<meta property="og:description" content="How molecules react, and how far each prediction can be trusted. Publications, one-minute videos and open code.">
+<meta property="og:url" content="https://alikhairbek.github.io/">
+<meta property="og:image" content="https://alikhairbek.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-wght-normal.woff2" crossorigin>
+<script>
+/* Language is settled before the first paint: ?lang=, then the visitor's last choice, then the browser's language. */
+(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("lang")}catch(e){}
+l=(q==="ar"||q==="en")?q:(s==="ar"||s==="en")?s:((navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en")}catch(e){}
+var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr"})();
+</script>
+<style>
+/* ------------------------------------------------------------------ plan
+   The page is the night sky and the only light on it is the accretion disk. Accent colours are
+   blackbody colours at the temperatures named below. One spectacle (the black hole); everything
+   under it is typography. Two scripts, each with a geometric face for names and headings
+   (Jost / Reem Kufi) and a book face for reading (STIX Two, the face of scientific journals /
+   Noto Naskh). Content is start-aligned on one measure; publication years hang in the margin. */
+:root{
+  --void:#000;
+  --night:#0b0907;
+  --line:#2b231c;
+  --t2500:#c9482b;
+  --t3500:#ff8a3c;
+  --t4500:#ffc27a;
+  --t6500:#fff3e4;
+  --text:#e9e1d6;
+  --dim:#a59c90;
+  --font-display:"Jost","Reem Kufi","Segoe UI",Tahoma,sans-serif;
+  --font-text:"STIX Two Text","Noto Naskh Arabic","Times New Roman",serif;
+  --font-ui:"Jost","Reem Kufi","Segoe UI",Tahoma,sans-serif;
+  --gutter:clamp(1.15rem,4.5vw,3.5rem);
+  color-scheme:dark;
+}
+@font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/jost-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Reem Kufi";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/reem-kufi-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"STIX Two Text";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/stix-two-text-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"STIX Two Text";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/stix-two-text-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"STIX Two Text";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/stix-two-text-greek-wght-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"STIX Two Text";font-style:italic;font-weight:400 700;font-display:swap;src:url(assets/fonts/stix-two-text-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/noto-naskh-arabic-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--void);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--text);font:400 1.125rem/1.6 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang="ar"]{--font-ui:"Jost","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+html[lang="ar"] body{font-size:1.22rem;line-height:1.95}
+.nb{white-space:nowrap}
+html[lang="en"] .ar,html[lang="ar"] .en{display:none!important}
+img,video{max-width:100%}
+a{color:var(--t4500);text-decoration-color:rgba(255,194,122,.45);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--t6500);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--t4500);outline-offset:3px;border-radius:2px}
+sub,sup{line-height:0;font-size:.72em}
+.wrap{width:min(100% - 2*var(--gutter),72rem);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:50;background:var(--t4500);color:#140b02;padding:.6rem 1rem;border-radius:6px;font:500 1rem var(--font-display)}
+.skip:focus{top:1rem}
+
+/* ------------------------------------------------------------------ navigation */
+.nav{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:1rem 1.6rem;padding:.75rem max(var(--gutter),calc((100% - 72rem)/2));font:400 1rem/1.2 var(--font-display);background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,0));transition:background-color .3s}
+.nav.solid{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.brand{margin-inline-end:auto;color:var(--t6500);text-decoration:none;font-weight:500;font-size:1.08rem;letter-spacing:.01em}
+.nav-links{display:flex;gap:1.6rem}
+.nav-links a{color:var(--text);text-decoration:none;padding:.45rem 0}
+.nav-links a:hover{color:var(--t4500)}
+.lang-btn,.menu-btn{font:inherit;color:var(--t6500);background:rgba(0,0,0,.35);border:1px solid rgba(255,243,228,.38);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.lang-btn:hover,.menu-btn:hover{border-color:var(--t4500);color:var(--t4500)}
+.menu-btn{display:none}
+html[lang="ar"] .nav{font-size:1.05rem}
+
+/* ------------------------------------------------------------------ hero */
+.hero{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(620px,94svh,1060px);padding-block:7rem clamp(3rem,7vw,5.5rem);overflow:hidden;background:var(--void)}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 45%}
+.hero-media video{opacity:0;transition:opacity 1.8s ease}
+.hero-media video.on{opacity:1}
+html[dir="rtl"] .hero-media{transform:scaleX(-1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,#000 0,rgba(0,0,0,0) 24%),linear-gradient(90deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.26) 34%,rgba(0,0,0,0) 56%)}
+html[dir="rtl"] .hero::before{background:linear-gradient(to top,#000 0,rgba(0,0,0,0) 24%),linear-gradient(270deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.26) 34%,rgba(0,0,0,0) 56%)}
+.hero h1{margin:0 0 1.1rem;font:300 clamp(3rem,7.6vw,6.6rem)/1.02 var(--font-display);letter-spacing:-.022em;color:var(--t6500);text-wrap:balance}
+html[lang="ar"] .hero h1{font-weight:400;line-height:1.3;letter-spacing:0;font-size:clamp(3rem,7vw,6rem)}
+.deck{margin:0;max-width:35rem;font-size:clamp(1.2rem,1.85vw,1.5rem);line-height:1.45;color:var(--text);text-wrap:pretty}
+html[lang="ar"] .deck{line-height:1.8;max-width:32rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 0}
+.btn{display:inline-block;font:500 1.02rem/1.2 var(--font-display);text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;border:1px solid transparent}
+.btn-solid{background:var(--t4500);color:#170c02}
+.btn-solid:hover{background:var(--t6500);color:#170c02}
+.btn-ghost{border-color:rgba(255,243,228,.42);color:var(--t6500);background:rgba(0,0,0,.25)}
+.btn-ghost:hover{border-color:var(--t4500);color:var(--t4500)}
+.profiles{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;list-style:none;margin:2.3rem 0 0;padding:0;font:400 .98rem/1.3 var(--font-ui)}
+.profiles a{color:var(--dim);text-decoration-color:rgba(165,156,144,.45)}
+.profiles a:hover{color:var(--t4500)}
+.hero-note{position:absolute;bottom:1.1rem;inset-inline-end:max(var(--gutter),calc((100% - 72rem)/2));margin:0;max-width:21rem;font:400 .8rem/1.45 var(--font-ui);color:rgba(233,225,214,.55);text-align:end}
+@media (prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero-text>:nth-child(2){animation-delay:.12s}
+  .hero-text>:nth-child(3){animation-delay:.24s}
+  .hero-text>:nth-child(4){animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+
+/* ------------------------------------------------------------------ sections */
+section[id]{scroll-margin-top:4.5rem}
+.band{padding-block:clamp(4rem,9vw,7.5rem)}
+.band+.band{padding-top:0}
+h2{margin:0 0 clamp(1.6rem,3vw,2.6rem);font:300 clamp(2.1rem,4.4vw,3.4rem)/1.1 var(--font-display);letter-spacing:-.015em;color:var(--t6500);text-wrap:balance}
+html[lang="ar"] h2{font-weight:400;letter-spacing:0;line-height:1.45}
+.lead{margin:-1rem 0 2.4rem;max-width:42rem;color:var(--dim)}
+p{text-wrap:pretty}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:start}
+.portrait{width:100%;max-width:16rem;aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--t2500),var(--t3500) 22%,var(--t6500) 46%,var(--t4500) 62%,var(--t2500))}
+.portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--night)}
+.bio p{margin:0 0 1.15em;max-width:41rem}
+.facts{display:grid;gap:1.05rem;margin:1.8rem 0 0;font-size:.98rem;line-height:1.5}
+html[lang="ar"] .facts{font-size:1.05rem;line-height:1.75}
+.facts dt{font:500 .86rem/1.3 var(--font-ui);color:var(--dim);margin-bottom:.15rem}
+html[lang="ar"] .facts dt{font-size:1rem;font-weight:600}
+html[dir="rtl"] .facts dd[dir="ltr"]{text-align:right}
+.facts dd{margin:0}
+
+/* research */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.2rem,5vw,3.8rem) clamp(2rem,6vw,5.5rem)}
+.theme h3{margin:0 0 .65rem;font:400 1.5rem/1.25 var(--font-display);color:var(--t4500)}
+html[lang="ar"] .theme h3{line-height:1.6}
+.theme p{margin:0 0 1rem}
+.theme ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.98rem;line-height:1.45}
+.theme li{padding-inline-start:1rem;position:relative}
+.theme li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.4rem;height:1px;background:var(--dim)}
+html[lang="ar"] .theme li::before{top:.85em}
+.theme li a{color:var(--text)}
+.theme li a:hover{color:var(--t4500)}
+html[dir="rtl"] .theme ul{text-align:right}
+html[dir="rtl"] .theme li{padding-inline-start:0}
+html[dir="rtl"] .theme li::before{display:none}
+
+/* publications */
+.pub-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;margin-bottom:.9rem;font:400 1rem/1.2 var(--font-ui)}
+.pub-tools input[type="search"],.pub-tools select{font:inherit;color:var(--t6500);background:var(--night);border:1px solid var(--line);border-radius:999px;padding:.78rem 1.15rem;min-width:0}
+.pub-tools input[type="search"]{flex:1 1 17rem}
+.pub-tools input::placeholder{color:var(--dim);opacity:1}
+.pub-tools select{padding-inline-end:2.2rem}
+.check{display:inline-flex;align-items:center;gap:.55rem;color:var(--dim);cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--t3500)}
+.pub-count{margin:0 0 2rem;font:400 .95rem/1.4 var(--font-ui);color:var(--dim)}
+.pub-list{font-size:1.125rem;line-height:1.5;text-align:left}
+.year{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:clamp(1rem,3vw,2.5rem)}
+.year h3{position:sticky;top:5rem;align-self:start;margin:0;padding-top:1.05rem;font:300 2.5rem/1 var(--font-display);letter-spacing:-.02em;color:var(--t3500);font-variant-numeric:tabular-nums}
+.year ol{list-style:none;margin:0;padding:0}
+.pub{padding:1.25rem 0 1.35rem;border-top:1px solid var(--line)}
+.pub p{margin:0}
+.pub-title{font-size:1.22rem;line-height:1.38;color:var(--t6500);max-width:50rem}
+.pub-title a{color:inherit;text-decoration:none}
+.pub-title a:hover{color:var(--t4500);text-decoration:underline;text-decoration-thickness:1px}
+.pub-authors{margin-top:.4rem!important;font-size:1rem;color:var(--dim);max-width:50rem}
+.pub-authors b{font-weight:600;color:var(--text)}
+.pub-cite{margin-top:.2rem!important;font-size:1rem}
+.pub-cite b{font-weight:600}
+.kind{display:inline-block;margin-inline-end:.6rem;padding:.08rem .55rem;border:1px solid var(--line);border-radius:999px;font:400 .8rem/1.5 var(--font-ui);color:var(--t4500);vertical-align:.08em}
+.pub-links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:.55rem!important;font:400 .92rem/1.4 var(--font-ui)}
+.pub-links a{color:var(--dim)}
+.pub-links a:hover{color:var(--t4500)}
+.linkbtn{font:inherit;color:var(--t3500);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,138,60,.5);text-underline-offset:.22em}
+.linkbtn:hover{color:var(--t4500)}
+.pub-links .code{color:var(--t3500)}
+.empty,.synced{font:400 1rem/1.5 var(--font-ui);color:var(--dim)}
+.synced{margin:2rem 0 0;font-size:.92rem}
+html[lang="ar"] .hero-note{font-size:.95rem;line-height:1.75}
+html[lang="ar"] .pub-tools{font-size:1.08rem}
+html[lang="ar"] .pub-count,html[lang="ar"] .synced,html[lang="ar"] footer,html[lang="ar"] .more,html[lang="ar"] .service li small,html[lang="ar"] .player-bar{font-size:1.04rem;line-height:1.8}
+html[lang="ar"] .pub-links{font-size:1rem}
+html[lang="ar"] .kind{font-size:.92rem;line-height:1.6}
+
+/* videos */
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.rail-btns{display:flex;gap:.5rem;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
+.rail-btn{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);background:var(--night);color:var(--t6500);cursor:pointer}
+.rail-btn:hover{border-color:var(--t4500);color:var(--t4500)}
+html[dir="rtl"] .rail-btn svg{transform:scaleX(-1)}
+.rail{display:flex;gap:1.15rem;margin:0;padding:0 0 1.2rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.vcard{flex:0 0 clamp(13.5rem,23vw,17.5rem);min-width:0;scroll-snap-align:start}
+.vcard button{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#05070f;cursor:pointer}
+.vcard img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.vcard button:hover img{transform:scale(1.03)}
+.vcard button:hover{border-color:var(--t4500)}
+.vplay{position:absolute;bottom:.8rem;inset-inline-start:.8rem;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--t4500)}
+.vplay::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:.5rem 0 .5rem .82rem;border-color:transparent transparent transparent #170c02}
+.vtime{position:absolute;bottom:.95rem;inset-inline-end:.8rem;padding:.12rem .5rem;border-radius:999px;background:rgba(0,0,0,.72);font:400 .82rem/1.5 var(--font-ui);color:var(--t6500);font-variant-numeric:tabular-nums}
+.vtitle{margin:.8rem 0 .15rem;font:500 1.04rem/1.35 var(--font-ui);color:var(--t6500)}
+html[lang="ar"] .vtitle{font-size:1.12rem;font-weight:600;line-height:1.6}
+.vmeta{margin:0;font:400 .88rem/1.4 var(--font-ui);color:var(--dim)}
+html[dir="rtl"] .vmeta,html[dir="rtl"] .cmeta{text-align:right}
+
+/* code */
+.code-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,6vw,5.5rem)}
+.code-list li{padding:1.1rem 0;border-top:1px solid var(--line)}
+.code-list a{font:500 1.08rem/1.3 var(--font-ui)}
+.code-list p{margin:.25rem 0 0;font-size:1rem;color:var(--dim);line-height:1.5}
+.code-list .cmeta{font:400 .88rem/1.4 var(--font-ui);margin-top:.2rem}
+html[lang="ar"] .code-list p{line-height:1.8}
+.more{margin:1.8rem 0 0;font:400 1rem/1.4 var(--font-ui)}
+
+/* service */
+.service{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,3.5rem) clamp(2rem,6vw,5.5rem)}
+.service h3{margin:0 0 .9rem;font:400 1.5rem/1.25 var(--font-display);color:var(--t4500)}
+html[lang="ar"] .service h3{line-height:1.6}
+.service ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.service li small{display:block;font:400 .9rem/1.4 var(--font-ui);color:var(--dim)}
+.journals{columns:2;column-gap:2rem;display:block!important}
+.journals li{break-inside:avoid;margin-bottom:.55rem;line-height:1.4}
+
+/* links */
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem clamp(1.5rem,4vw,3rem)}
+.links a{display:block;text-align:start;font:300 clamp(1.35rem,2.2vw,1.75rem)/1.2 var(--font-display);color:var(--t6500);text-decoration:none}
+html[lang="ar"] .links a{font-weight:400;line-height:1.5}
+.links a:hover{color:var(--t4500)}
+.links small{display:block;margin-top:.25rem;font:400 .88rem/1.4 var(--font-ui);color:var(--dim);overflow-wrap:anywhere}
+
+footer{padding:2.2rem 0 3rem;border-top:1px solid var(--line);font:400 .92rem/1.6 var(--font-ui);color:var(--dim)}
+footer p{margin:0}
+
+/* player */
+.player{border:1px solid var(--line);padding:0;background:#000;color:var(--text);border-radius:12px;overflow:hidden;max-width:min(94vw,34rem)}
+.player::backdrop{background:rgba(0,0,0,.84);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.player video{display:block;width:auto;max-width:100%;max-height:74vh;max-height:74svh;margin-inline:auto;background:#000}
+.player-bar{display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;font:400 .96rem/1.35 var(--font-ui)}
+.player-bar p{margin:0;margin-inline-end:auto;color:var(--t6500)}
+.player-bar a{white-space:nowrap}
+.close{font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+.close:hover{border-color:var(--t4500);color:var(--t4500)}
+
+/* ------------------------------------------------------------------ small screens */
+@media (max-width:1180px){
+  .hero-note{position:static;width:min(100% - 2*var(--gutter),72rem);max-width:none;margin:1.8rem auto 0;text-align:start}
+}
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;padding:.4rem var(--gutter) 1rem;background:rgba(0,0,0,.95)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.8rem 0;border-top:1px solid var(--line)}
+  .menu-btn{display:inline-block}
+  .themes,.service,.code-list{grid-template-columns:minmax(0,1fr)}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .hero{display:block;min-height:0;padding-block:0 2.2rem}
+  .hero-media{position:relative;inset:auto;aspect-ratio:6/5}
+  .hero-media img{object-position:50% 50%}
+  .hero-media video{display:none}
+  .hero::before{inset:0 0 auto 0;aspect-ratio:6/5;background:linear-gradient(to top,#000 0,rgba(0,0,0,0) 34%)!important}
+  .hero-text{margin-top:-3.2rem;position:relative}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:11rem}
+  .year{grid-template-columns:minmax(0,1fr)}
+  .year h3{position:static;padding:1.2rem 0 .8rem;font-size:2.1rem}
+  .journals{columns:1}
+  .player video{max-height:66svh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media video{display:none}.vcard img{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ali A. Khairbek","alternateName":["Ali Amir Khairbek","علي خيربك"],"honorificPrefix":"Dr","honorificSuffix":"MRSC","jobTitle":"Computational chemist","url":"https://alikhairbek.github.io/","image":"https://alikhairbek.github.io/assets/img/portrait.jpg","identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":"0000-0002-0477-5896"},"affiliation":{"@type":"CollegeOrUniversity","name":"Chandigarh University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Latakia University (formerly Tishreen University)"},"memberOf":{"@type":"Organization","name":"Royal Society of Chemistry"},"knowsAbout":["Computational chemistry","Density functional theory","Conformal prediction","Machine learning","Click chemistry","Actinide chemistry"],"sameAs":["https://orcid.org/0000-0002-0477-5896","https://scholar.google.com/citations?user=lehi1g8AAAAJ","https://www.webofscience.com/wos/author/record/ABI-6624-2020","https://github.com/alikhairbek","https://www.linkedin.com/in/alikhairbek","https://www.twitter.com/ali_khairbek","https://www.facebook.com/Ali.khairbek","https://www.instagram.com/Alikhairbek"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#about"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="en">Ali A. Khairbek</span><span class="ar">علي خيربك</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#about"><span class="en">About</span><span class="ar">نبذة</span></a>
+    <a href="#research"><span class="en">Research</span><span class="ar">البحث</span></a>
+    <a href="#publications"><span class="en">Publications</span><span class="ar">المنشورات</span></a>
+    <a href="#videos"><span class="en">Videos</span><span class="ar">الفيديوهات</span></a>
+    <a href="#code"><span class="en">Code</span><span class="ar">الأكواد</span></a>
+    <a href="#links"><span class="en">Links</span><span class="ar">روابط</span></a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span class="en">Menu</span><span class="ar">القائمة</span></button>
+  <button class="lang-btn" id="langBtn" type="button"><span class="en" lang="ar">العربية</span><span class="ar" lang="en">English</span></button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" type="image/webp" srcset="assets/img/hero-square-1200.webp">
+      <source media="(max-width:760px)" srcset="assets/img/hero-square-1200.jpg">
+      <source type="image/webp" srcset="assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w, assets/img/hero-3840.webp 3840w" sizes="100vw">
+      <img src="assets/img/hero-1920.jpg" srcset="assets/img/hero-1920.jpg 1920w, assets/img/hero-3840.jpg 3840w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+    </picture>
+    <video id="heroVideo" muted loop playsinline preload="none" data-src="assets/video/hero-loop.mp4"></video>
+  </div>
+  <div class="wrap hero-text">
+    <h1><span class="en">Ali A. Khairbek</span><span class="ar">علي خيربك</span></h1>
+    <p class="deck"><span class="en">Computational chemist. I work out how molecules react, and how far each prediction can be trusted.</span><span class="ar">باحث في الكيمياء الحاسوبية. أتتبّع كيف تتفاعل الجزيئات، وأحدّد مقدار الثقة في كل تنبؤ.</span></p>
+    <p class="actions">
+      <a class="btn btn-solid" href="#publications"><span class="en">Read the papers</span><span class="ar">اقرأ الأبحاث</span></a>
+      <a class="btn btn-ghost" href="#videos"><span class="en">Watch the videos</span><span class="ar">شاهد الفيديوهات</span></a>
+    </p>
+    <ul class="profiles">
+      <li><a href="https://orcid.org/0000-0002-0477-5896" target="_blank" rel="noopener me">ORCID</a></li>
+      <li><a href="https://scholar.google.com/citations?user=lehi1g8AAAAJ&amp;hl=en" target="_blank" rel="noopener me">Google Scholar</a></li>
+      <li><a href="https://www.webofscience.com/wos/author/record/ABI-6624-2020" target="_blank" rel="noopener me">Web of Science</a></li>
+      <li><a href="https://github.com/alikhairbek" target="_blank" rel="noopener me">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/alikhairbek" target="_blank" rel="noopener me">LinkedIn</a></li>
+    </ul>
+  </div>
+  <p class="hero-note"><span class="en">Background computed for this page: light bending around a non-rotating black hole. The disk’s colour follows its temperature and Doppler shift.</span><span class="ar">الخلفية محسوبة لهذه الصفحة: انحناء الضوء حول ثقب أسود غير دوّار. لون القرص يتبع حرارته وانزياح دوبلر.</span></p>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2><span class="en">About</span><span class="ar">نبذة</span></h2>
+    <div class="about">
+      <div>
+        <div class="portrait"><img src="assets/img/portrait.jpg" srcset="assets/img/portrait.jpg 1x, assets/img/portrait-2x.jpg 2x" width="256" height="256" alt="Ali A. Khairbek"></div>
+        <dl class="facts">
+          <div><dt><span class="en">Affiliation</span><span class="ar">جهة الانتساب</span></dt>
+            <dd><span class="en">University Centre for Research and Development, Chandigarh University, India</span><span class="ar">المركز الجامعي للبحث والتطوير، جامعة شانديغار، الهند</span></dd></div>
+          <div><dt><span class="en">Education</span><span class="ar">التعليم</span></dt>
+            <dd><span class="en">PhD in physical chemistry, Tishreen University (now Latakia University), Syria. Diploma of Educational Qualification.</span><span class="ar">دكتوراه في الكيمياء الفيزيائية، جامعة تشرين (جامعة اللاذقية حاليًا)، سورية. دبلوم التأهيل التربوي.</span></dd></div>
+          <div><dt><span class="en">Membership</span><span class="ar">العضوية</span></dt>
+            <dd><span class="en">Member of the Royal Society of Chemistry (MRSC)</span><span class="ar">عضو الجمعية الملكية للكيمياء (MRSC)</span></dd></div>
+          <div><dt>ORCID</dt>
+            <dd dir="ltr" lang="en"><a href="https://orcid.org/0000-0002-0477-5896" target="_blank" rel="noopener me">0000-0002-0477-5896</a></dd></div>
+        </dl>
+      </div>
+      <div class="bio">
+        <div class="en">
+          <p>I am a computational chemist. I use density functional theory to work out how reactions happen, one step at a time, and machine learning to predict molecular properties with an honest statement of how far each prediction can be trusted.</p>
+          <p>My doctoral work at Tishreen University in Syria was on the quantum chemistry of click reactions, and catalytic cycloadditions remain a constant thread: copper, silver, gold, ruthenium and rhodium catalysts, and the ligands that tune them. Since then the work has widened to actinide and transition-metal complexes, to metal nanoclusters, and to conformal prediction, a statistical method that attaches a guaranteed coverage level to a model’s answers. I have applied it to questions as far apart as which C–H bond of an aromatic molecule reacts and what a meteorite is made of.</p>
+          <p>I am affiliated with the University Centre for Research and Development at Chandigarh University in India, and I work with colleagues in India, Germany and Saudi Arabia. I am a Member of the Royal Society of Chemistry, and I review manuscripts for journals of the RSC, the ACS, Springer and Elsevier.</p>
+        </div>
+        <div class="ar">
+          <p>أنا باحث في الكيمياء الحاسوبية. أستخدم نظرية دالّية الكثافة (DFT) لأتتبّع كيف تجري التفاعلات خطوةً بعد خطوة، وأستخدم تعلّم الآلة للتنبؤ بخصائص الجزيئات مع بيانٍ صريح لمقدار الثقة في كل تنبؤ.</p>
+          <p>كانت أطروحتي للدكتوراه في جامعة تشرين في سورية عن كيمياء الكم لتفاعلات النقر (Click)، وما زالت الإضافة الحلقية المحفَّزة خيطًا ثابتًا في عملي: محفّزات النحاس والفضة والذهب والروثينيوم والروديوم، والربيطات التي تضبط أداءها. ثم اتسع العمل ليشمل معقدات الأكتينيدات والفلزات الانتقالية، والعناقيد النانوية الفلزية، والتنبؤ المطابق (Conformal Prediction)، وهو أسلوب إحصائي يُرفق بإجابات النموذج مستوى تغطية مضمونًا. طبّقته على أسئلة متباعدة: أيّ رابطة <span class="nb" dir="ltr">C–H</span> في جزيء عطري تتفاعل؟ وممَّ يتكوّن نيزك؟</p>
+          <p>أنتسب إلى المركز الجامعي للبحث والتطوير في جامعة شانديغار في الهند، وأعمل مع زملاء في الهند وألمانيا والسعودية. أنا عضو في الجمعية الملكية للكيمياء، وأحكّم أبحاثًا لمجلات تصدرها RSC و ACS و Springer و Elsevier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2><span class="en">Research</span><span class="ar">محاور البحث</span></h2>
+    <div class="themes">
+      <article class="theme">
+        <h3><span class="en">Reaction mechanisms and catalysis</span><span class="ar">آليات التفاعل والتحفيز</span></h3>
+        <p><span class="en">Density functional theory lets me follow a catalytic cycle one elementary step at a time: where the barrier is, why one regioisomer wins, what a ligand changes. Most of this work is on azide–alkyne cycloadditions (click chemistry) with copper, silver, gold, ruthenium and rhodium, and more recently on C–H activation with palladium and nickel.</span><span class="ar">تتيح نظرية دالّية الكثافة تتبّع الدورة التحفيزية خطوةً أولية بعد أخرى: أين يقع حاجز الطاقة، ولماذا يتغلّب متماكب موضعي على آخر، وما الذي تغيّره الربيطة. يدور أغلب هذا العمل حول الإضافة الحلقية بين الأزيد والألكاين (كيمياء النقر) بمحفّزات النحاس والفضة والذهب والروثينيوم والروديوم، ومؤخرًا حول تفعيل الرابطة <span class="nb" dir="ltr">C–H</span> بالبلاديوم والنيكل.</span></p>
+        <ul dir="ltr" lang="en">
+          <li><a href="https://doi.org/10.1002/jcc.70361" target="_blank" rel="noopener">Pd and Ni catalysts in Narasaka–Heck C–H activation</a>, <i>J. Comput. Chem.</i> 2026</li>
+          <li><a href="https://doi.org/10.1039/d4dt02970d" target="_blank" rel="noopener">Rhodium catalysts for azide–alkyne cycloaddition</a>, <i>Dalton Trans.</i> 2025</li>
+          <li><a href="https://doi.org/10.1016/j.mcat.2024.114708" target="_blank" rel="noopener">Silver and gold NHC catalysts for click reactions</a>, <i>Mol. Catal.</i> 2025</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <h3><span class="en">Machine learning with guarantees</span><span class="ar">تعلّم آلة بضمانات</span></h3>
+        <p><span class="en">A prediction is more useful when it comes with a statement of how often it is right. I use conformal prediction to turn a model’s output into a set or an interval with a guaranteed coverage level, and interpretable descriptors so that the model’s reasoning can be read as chemistry.</span><span class="ar">يصبح التنبؤ أنفع حين يُرفق به بيانٌ بعدد المرات التي يصيب فيها. أستخدم التنبؤ المطابق لتحويل مخرجات النموذج إلى مجموعة أو مجال بمستوى تغطية مضمون، وأعتمد واصفات قابلة للتفسير حتى تُقرأ طريقة عمل النموذج بلغة الكيمياء.</span></p>
+        <ul dir="ltr" lang="en">
+          <li><a href="https://doi.org/10.1039/d6cp03239g" target="_blank" rel="noopener">Prediction sets for aromatic C–H site selectivity</a>, <i>Phys. Chem. Chem. Phys.</i> 2026</li>
+          <li><a href="https://doi.org/10.1021/acsearthspacechem.6c00266" target="_blank" rel="noopener">Meteorite and asteroid reflectance spectra</a>, <i>ACS Earth Space Chem.</i> 2026</li>
+          <li><a href="https://doi.org/10.1002/jcc.70524" target="_blank" rel="noopener">HOMO–LUMO gaps of transition-metal complexes</a>, <i>J. Comput. Chem.</i> 2026</li>
+          <li><a href="https://doi.org/10.1039/d6cp01474g" target="_blank" rel="noopener">Magic numbers in coinage-metal nanoclusters</a>, <i>Phys. Chem. Chem. Phys.</i> 2026</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <h3><span class="en">Actinide and coordination chemistry</span><span class="ar">كيمياء الأكتينيدات والمعقدات التناسقية</span></h3>
+        <p><span class="en">Heavy elements are where electronic structure gets difficult and experiments get scarce. I study bonding and reactivity in uranium, thorium, neptunium and plutonium complexes, trends across the 5f series, and how ligands retune transition-metal centres.</span><span class="ar">العناصر الثقيلة هي الموضع الذي تصعب فيه البنية الإلكترونية وتندر فيه التجارب. أدرس الترابط والتفاعلية في معقدات اليورانيوم والثوريوم والنبتونيوم والبلوتونيوم، والاتجاهات عبر سلسلة 5f، وكيف تعيد الربيطات ضبط المراكز الفلزية الانتقالية.</span></p>
+        <ul dir="ltr" lang="en">
+          <li><a href="https://doi.org/10.1039/d6dt00462h" target="_blank" rel="noopener">Formate formation in uranium and related actinide complexes</a>, <i>Dalton Trans.</i> 2026</li>
+          <li><a href="https://doi.org/10.1002/jcc.70469" target="_blank" rel="noopener">Electron affinity of actinide(IV) carboxylates</a>, <i>J. Comput. Chem.</i> 2026</li>
+          <li><a href="https://doi.org/10.1039/d6dt01228k" target="_blank" rel="noopener">Ligand effects in M(L)(CO)<sub>2</sub> complexes</a>, <i>Dalton Trans.</i> 2026</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <h3><span class="en">Quantum dots and qubits</span><span class="ar">النقاط الكمومية والكيوبتات</span></h3>
+        <p><span class="en">A second line of work, in physics: electron transport through carbon-nanotube quantum dots at finite temperature, and coherence in <i>PT</i>-symmetric qubits.</span><span class="ar">خطّ عمل ثانٍ في الفيزياء: النقل الإلكتروني عبر نقاط كمومية من أنابيب الكربون النانوية عند درجات حرارة محدودة، والتماسك الكمومي في الكيوبتات ذات تناظر <span dir="ltr">PT</span>.</span></p>
+        <ul dir="ltr" lang="en">
+          <li><a href="https://doi.org/10.1039/d5nr03208c" target="_blank" rel="noopener">Conductance of a carbon-nanotube quantum dot</a>, <i>Nanoscale</i> 2026</li>
+          <li><a href="https://doi.org/10.1016/j.physe.2026.116517" target="_blank" rel="noopener">Coherence in <i>PT</i>- and <i>APT</i>-symmetric qubits</a>, <i>Physica E</i> 2026</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2><span class="en">Publications</span><span class="ar">المنشورات</span></h2>
+    <div class="pub-tools">
+      <input type="search" id="pubSearch" autocomplete="off" aria-label="Search publications" placeholder="Search title, author or journal">
+      <select id="pubYear" aria-label="Year"></select>
+      <label class="check"><input type="checkbox" id="pubMore"><span class="en">Include preprints, covers and corrections</span><span class="ar">أظهر المسودات والأغلفة والتصويبات</span></label>
+    </div>
+    <p class="pub-count" id="pubCount" aria-live="polite"></p>
+    <div class="pub-list" id="pubList" dir="ltr" lang="en"></div>
+    <noscript><p class="empty">The publication list needs JavaScript. It is also on <a href="https://orcid.org/0000-0002-0477-5896">ORCID</a>.</p></noscript>
+    <p class="synced" id="pubSynced"></p>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="wrap">
+    <div class="rail-head">
+      <h2><span class="en">Papers in a minute</span><span class="ar">الأبحاث في دقيقة</span></h2>
+      <div class="rail-btns">
+        <button class="rail-btn" id="railPrev" type="button" aria-label="Previous videos"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button>
+        <button class="rail-btn" id="railNext" type="button" aria-label="Next videos"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <p class="lead"><span class="en">Each video explains one paper in about a minute.</span><span class="ar">كل فيديو يشرح بحثًا واحدًا في نحو دقيقة. الفيديوهات باللغة الإنجليزية.</span></p>
+    <ul class="rail" id="rail" tabindex="0" aria-label="Videos"></ul>
+  </div>
+</section>
+
+<section class="band" id="code">
+  <div class="wrap">
+    <h2><span class="en">Code</span><span class="ar">الأكواد</span></h2>
+    <p class="lead"><span class="en">Notebooks and scripts that reproduce the published results.</span><span class="ar">دفاتر وسكربتات تعيد إنتاج النتائج المنشورة.</span></p>
+    <ul class="code-list" id="codeList"></ul>
+    <p class="more"><a href="https://github.com/alikhairbek" target="_blank" rel="noopener me"><span class="en">All repositories on GitHub</span><span class="ar">كل المستودعات على GitHub</span></a></p>
+  </div>
+</section>
+
+<section class="band" id="service">
+  <div class="wrap">
+    <h2><span class="en">Memberships and peer review</span><span class="ar">العضويات والتحكيم العلمي</span></h2>
+    <div class="service">
+      <div>
+        <h3><span class="en">Memberships</span><span class="ar">العضويات</span></h3>
+        <ul>
+          <li><span class="en">Member of the Royal Society of Chemistry (MRSC)</span><span class="ar">عضو الجمعية الملكية للكيمياء (MRSC)</span>
+            <small><a href="https://credentials.recognition.rsc.org/credentials/b7433520-7234-42bc-bd70-7be7edc507bb" target="_blank" rel="noopener"><span class="en">Verify the RSC credential</span><span class="ar">تحقّق من شهادة RSC</span></a></small></li>
+          <li><span class="en">American Chemical Society, member credential 2025–2026</span><span class="ar">الجمعية الكيميائية الأمريكية (ACS)، شهادة عضوية 2025–2026</span>
+            <small><a href="https://credentials.acs.org/profile/draakhairbekmrsc748811/wallet" target="_blank" rel="noopener"><span class="en">See the ACS credential</span><span class="ar">اطّلع على شهادة ACS</span></a></small></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="en">Reviewer for</span><span class="ar">محكّم لدى</span></h3>
+        <ul class="journals" lang="en">
+          <li><i>Inorganic Chemistry</i></li>
+          <li><i>New Journal of Chemistry</i></li>
+          <li><i>Digital Discovery</i></li>
+          <li><i>Journal of Molecular Modeling</i></li>
+          <li><i>Structural Chemistry</i></li>
+          <li><i>Machine Learning</i></li>
+          <li><i>Computational and Theoretical Chemistry</i></li>
+          <li><i>Materials Today Communications</i></li>
+          <li><i>Results in Chemistry</i></li>
+          <li><i>Heliyon</i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="links">
+  <div class="wrap">
+    <h2><span class="en">Find me elsewhere</span><span class="ar">حساباتي</span></h2>
+    <ul class="links">
+      <li><a href="https://orcid.org/0000-0002-0477-5896" target="_blank" rel="noopener me"><bdi>ORCID</bdi><small><bdi>0000-0002-0477-5896</bdi></small></a></li>
+      <li><a href="https://scholar.google.com/citations?user=lehi1g8AAAAJ&amp;hl=en" target="_blank" rel="noopener me"><bdi>Google Scholar</bdi><small><bdi>Citations and h-index</bdi></small></a></li>
+      <li><a href="https://www.webofscience.com/wos/author/record/ABI-6624-2020" target="_blank" rel="noopener me"><bdi>Web of Science</bdi><small><bdi>ResearcherID ABI-6624-2020</bdi></small></a></li>
+      <li><a href="https://github.com/alikhairbek" target="_blank" rel="noopener me"><bdi>GitHub</bdi><small><bdi>github.com/alikhairbek</bdi></small></a></li>
+      <li><a href="https://www.linkedin.com/in/alikhairbek" target="_blank" rel="noopener me"><bdi>LinkedIn</bdi><small><bdi>in/alikhairbek</bdi></small></a></li>
+      <li><a href="https://www.twitter.com/ali_khairbek" target="_blank" rel="noopener me"><bdi>X</bdi><small><bdi>@ali_khairbek</bdi></small></a></li>
+      <li><a href="https://www.facebook.com/Ali.khairbek" target="_blank" rel="noopener me"><bdi>Facebook</bdi><small><bdi>Ali.khairbek</bdi></small></a></li>
+      <li><a href="https://www.instagram.com/Alikhairbek" target="_blank" rel="noopener me"><bdi>Instagram</bdi><small><bdi>@Alikhairbek</bdi></small></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="en">© 2026 Ali A. Khairbek. The publication list updates itself from ORCID every week.</span><span class="ar">© 2026 علي خيربك. تتحدّث قائمة المنشورات تلقائيًا من ORCID كل أسبوع.</span></p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <video id="playerVideo" controls playsinline preload="metadata"></video>
+  <div class="player-bar">
+    <p id="playerTitle"></p>
+    <a id="playerLink" href="#" target="_blank" rel="noopener"><span class="en">Read the paper</span><span class="ar">اقرأ البحث</span></a>
+    <button class="close" id="playerClose" type="button"><span class="en">Close</span><span class="ar">إغلاق</span></button>
+  </div>
+</dialog>
+
+<script src="data/publications.js"></script>
+<script src="data/extras.js"></script>
+<script>
+(function () {
+"use strict";
+
+/*<pure>*/
+/* The same clean-up rules as scripts/update_publications.py, so a paper that the page finds on
+   ORCID before the weekly update has run looks exactly like the rest of the list. */
+var ROMAN = "(?:0|I{1,3}|IV|V|VI{0,3}|IX|X)";
+var MAIN_KINDS = ["article", "chapter", "conference"];
+var ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
+
+function unescapeHtml(s) {
+  return String(s || "").replace(/&(#x[0-9a-f]+|#[0-9]+|amp|lt|gt|quot|apos|nbsp);/gi, function (m, e) {
+    e = e.toLowerCase();
+    if (e.charAt(0) === "#") {
+      return String.fromCodePoint(e.charAt(1) === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    }
+    return ENTITIES[e];
+  });
+}
+function hyphens(s) { return s.replace(/[‐‑]/g, "-").replace(/­/g, ""); }
+function cleanPlain(s) { return hyphens(unescapeHtml(s)).replace(/\s+/g, " ").trim(); }
+function cleanTitle(s) {
+  s = hyphens(unescapeHtml(s));
+  s = s.replace(/<mml:math\b[\s\S]*?<\/mml:math>/g, function (m) { return "<i>" + m.replace(/<[^>]+>/g, "").replace(/\s+/g, "") + "</i>"; });
+  s = s.replace(/\${1,2}(.+?)\${1,2}/g, function (m, t) { return "<i>" + t.replace(/\\[a-zA-Z]+|[{}\\\s]/g, "") + "</i>"; });
+  s = s.replace(/<\/scp>\s*([–-])\s*<scp>/g, "</scp>$1<scp>");
+  s = s.replace(/<\/scp>\s+-/g, "</scp>-");
+  s = s.replace(/<scp>(.*?)<\/scp>/g, function (m, t) { return (t !== t.toUpperCase() && t === t.toLowerCase()) ? t.toUpperCase() : t; });
+  s = s.replace(/<(\/?)em\b[^>]*>/gi, "<$1i>");
+  s = s.replace(/<(\/?)(i|sub|sup)\b[^>]*>/gi, function (m, c, t) { return "<" + c + t.toLowerCase() + ">"; });
+  s = s.replace(/<(?!\/?(?:i|sub|sup)>)[^>]*>/g, "");
+  s = s.replace(/\s+/g, " ").trim();
+  s = s.replace(/\s+<(sub|sup)>/g, "<$1>");
+  s = s.replace(/<\/(sub|sup)>\s+(?=[,.;:)\]–-])/g, "</$1>");
+  s = s.replace(/<\/(sub|sup)>\s+(?=[A-Z](?![a-zA-Z]))/g, "</$1>");
+  s = s.replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
+  s = s.replace(new RegExp("(\\w)\\s+\\((" + ROMAN + ")\\)", "g"), "$1($2)");
+  s = s.replace(/([A-Za-z])−(?=[A-Za-z])/g, "$1–");
+  s = s.replace(/<\/i>\s+-(?=\w)/g, "</i>-");
+  if (s.charAt(s.length - 1) === "”" && s.indexOf("“") < 0) { s = s.slice(0, -1).trim(); }
+  return s;
+}
+function initials(given) {
+  return String(given || "").replace(/\./g, " ").trim().split(/\s+/).filter(Boolean).map(function (tok) {
+    return tok.split(/[-‐‑]/).filter(Boolean).map(function (p) { return p.charAt(0).toUpperCase() + "."; }).join("-");
+  }).join(" ");
+}
+function formatAuthor(given, family, name) {
+  return family ? cleanPlain((initials(given) + " " + family).trim()) : cleanPlain(name);
+}
+function canonicalAuthor(name, aliases) {
+  name = cleanPlain(name);
+  for (var i = 0; i < aliases.length; i++) {
+    if (new RegExp(aliases[i][0], "i").test(name)) { return aliases[i][1]; }
+  }
+  return name;
+}
+function formatPages(page) {
+  page = cleanPlain(page);
+  var m = /^(\w+)\s*-\s*(\w+)$/.exec(page);
+  return m ? (m[1] === m[2] ? m[1] : m[1] + "–" + m[2]) : page;
+}
+function parts(date) {
+  var n = (String(date || "").match(/\d+/g) || []).slice(0, 3).map(Number);
+  while (n.length < 3) { n.push(0); }
+  return n;
+}
+function two(n) { return (n < 10 ? "0" : "") + n; }
+function iso(p) { return ("000" + p[0]).slice(-4) + "-" + two(p[1] || 1) + "-" + two(p[2] || 1); }
+function cmp(a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }
+function pickDates(raw) {
+  var pp = parts(raw.pp), po = parts(raw.po), issued = parts(raw.issued), created = parts(raw.created), orcid = parts(raw.orcid_date);
+  var year = pp[0] || po[0] || issued[0] || orcid[0] || created[0];
+  var full = [po, issued].filter(function (d) { return d[0] && d[1] && d[2]; });
+  var sort;
+  if (full.length) { sort = full.sort(cmp)[0]; }
+  else if (created[0]) { sort = created; }
+  else { sort = [pp, issued, orcid].filter(function (d) { return d[0]; })[0] || [year, 0, 0]; }
+  if (sort[0] > year) { sort = [year, 12, 31]; }
+  return [year, iso(sort)];
+}
+function classify(raw, title) {
+  var plain = title.replace(/<[^>]+>/g, "").trim().toLowerCase();
+  if (/^(correction|erratum|corrigendum|retraction)\b/.test(plain)) { return "correction"; }
+  if (/^((inside|outside)\s+)?(front|back)\s+cover\b/.test(plain)) { return "cover"; }
+  var kinds = { "journal-article": "article", "book-chapter": "chapter", "posted-content": "preprint",
+    "proceedings-article": "conference", "book": "book", "edited-book": "book", "monograph": "book",
+    "reference-book": "book", "preprint": "preprint", "conference-paper": "conference" };
+  return kinds[raw.crossref_type || ""] || kinds[raw.orcid_type || ""] || "other";
+}
+function normalize(raw, aliases, overrides) {
+  var doi = String(raw.doi || "").toLowerCase();
+  var title = cleanTitle(raw.title || raw.orcid_title || "");
+  var d = pickDates(raw);
+  var rec = {
+    doi: doi,
+    title: title,
+    authors: (raw.authors || []).filter(Boolean).map(function (a) { return canonicalAuthor(a, aliases || []); }),
+    journal: cleanPlain(raw.journal || raw.orcid_journal || ""),
+    year: d[0],
+    date: d[1],
+    volume: cleanPlain(raw.volume),
+    issue: cleanPlain(raw.issue),
+    pages: formatPages(raw.page),
+    kind: classify(raw, title),
+    url: doi ? "https://doi.org/" + doi : (raw.url || "")
+  };
+  var over = (overrides || {})[doi] || (overrides || {})[title.replace(/<[^>]+>/g, "").toLowerCase()];
+  if (over) { Object.keys(over).forEach(function (k) { rec[k] = over[k]; }); }
+  return rec;
+}
+function sortRecords(list) {
+  return list.sort(function (a, b) {
+    return b.year - a.year || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0) || (a.title < b.title ? 1 : a.title > b.title ? -1 : 0);
+  });
+}
+function rawFromOrcid(group) {
+  var s = group["work-summary"][0];
+  var ids = (group["external-ids"] && group["external-ids"]["external-id"]) || [];
+  var doi = "";
+  for (var i = 0; i < ids.length; i++) { if (ids[i]["external-id-type"] === "doi") { doi = ids[i]["external-id-value"] || ""; break; } }
+  var pd = s["publication-date"] || {};
+  var v = function (o) { return (o && o.value) || ""; };
+  return {
+    doi: doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").toLowerCase(),
+    orcid_title: v(s.title && s.title.title),
+    orcid_journal: v(s["journal-title"]),
+    orcid_type: s.type || "",
+    orcid_date: [v(pd.year), v(pd.month), v(pd.day)].filter(Boolean).join("-"),
+    url: v(s.url)
+  };
+}
+function addCrossref(raw, m) {
+  var dp = function (x) { return (x && x["date-parts"] && x["date-parts"][0] ? x["date-parts"][0] : []).filter(Boolean).join("-"); };
+  raw.title = (m.title || [""])[0];
+  raw.journal = (m["container-title"] || [""])[0];
+  raw.authors = (m.author || []).map(function (a) { return formatAuthor(a.given, a.family, a.name); });
+  raw.volume = m.volume || "";
+  raw.issue = m.issue || "";
+  raw.page = m.page || m["article-number"] || "";
+  raw.crossref_type = m.type || "";
+  raw.pp = dp(m["published-print"]); raw.po = dp(m["published-online"]); raw.issued = dp(m.issued); raw.created = dp(m.created);
+  return raw;
+}
+/*</pure>*/
+
+var doc = document, root = doc.documentElement;
+var D = window.SITE_DATA || {};
+var P = D.publications || { items: [] };
+var VIDEOS = D.videos || [], CODE = D.code || [], GH = D.github || "alikhairbek";
+function $(id) { return doc.getElementById(id); }
+
+var T = {
+  en: {
+    title: "Ali A. Khairbek, Computational Chemist",
+    desc: "Research page of Dr Ali A. Khairbek: density functional theory of reaction mechanisms, actinide and coordination chemistry, and machine learning with guaranteed uncertainty. Publications, videos and code.",
+    search: "Search title, author or journal", searchLabel: "Search publications", yearLabel: "Year", all: "All years",
+    count: function (n, a, b) { return n + (n === 1 ? " publication" : " publications") + (a ? (a === b ? ", " + a : ", " + a + " to " + b) : ""); },
+    none: "No publication matches this search.",
+    synced: function (d) { return "List synced from ORCID on " + d + "."; },
+    video: "Watch the video", code: "Code", play: "Play video", prev: "Previous videos", next: "Next videos", rail: "Videos", sections: "Sections",
+    kinds: { chapter: "Book chapter", preprint: "Preprint", cover: "Journal cover", correction: "Correction", book: "Book", conference: "Conference paper", other: "Other" },
+    locale: "en-GB"
+  },
+  ar: {
+    title: "علي خيربك، باحث في الكيمياء الحاسوبية",
+    desc: "الصفحة البحثية للدكتور علي خيربك: آليات التفاعل بنظرية دالّية الكثافة، كيمياء الأكتينيدات والمعقدات التناسقية، وتعلّم الآلة بارتياب مضمون. المنشورات والفيديوهات والأكواد.",
+    search: "ابحث في العنوان أو المؤلف أو المجلة", searchLabel: "ابحث في المنشورات", yearLabel: "السنة", all: "كل السنوات",
+    count: function (n, a, b) { return "عدد المنشورات: " + n + (a ? (a === b ? "، سنة " + a : "، من " + a + " إلى " + b) : ""); },
+    none: "لا يوجد منشور يطابق هذا البحث.",
+    synced: function (d) { return "حُدِّثت القائمة من ORCID بتاريخ " + d + "."; },
+    video: "شاهد الفيديو", code: "الكود", play: "شغّل الفيديو", prev: "الفيديوهات السابقة", next: "الفيديوهات التالية", rail: "الفيديوهات", sections: "الأقسام",
+    kinds: { chapter: "فصل في كتاب", preprint: "مسودة بحثية", cover: "غلاف مجلة", correction: "تصويب", book: "كتاب", conference: "ورقة مؤتمر", other: "أخرى" },
+    locale: "ar-u-nu-latn"
+  }
+};
+
+var state = { lang: root.lang === "ar" ? "ar" : "en", q: "", year: "all", more: false, items: sortRecords((P.items || []).slice()) };
+var byDoi = {}, videoByDoi = {}, codeByDoi = {};
+function index() { byDoi = {}; state.items.forEach(function (r) { if (r.doi) { byDoi[r.doi] = r; } }); }
+index();
+VIDEOS.forEach(function (v) { videoByDoi[v.doi] = v; });
+CODE.forEach(function (c) { codeByDoi[c.doi] = c; });
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+function titleHtml(s) { return esc(s).replace(/&lt;(\/?)(i|sub|sup)&gt;/g, "<$1$2>"); }
+function plainText(s) { return String(s || "").replace(/<[^>]+>/g, ""); }
+function fmtDate(isoDate) {
+  var p = parts(isoDate);
+  if (!p[0]) { return isoDate || ""; }
+  try { return new Intl.DateTimeFormat(T[state.lang].locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(p[0], (p[1] || 1) - 1, p[2] || 1))); }
+  catch (e) { return isoDate; }
+}
+function fmtTime(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + two(sec % 60); }
+
+/* ------------------------------------------------------------------ publications */
+function citation(r) {
+  var out = r.journal ? "<i>" + esc(r.journal) + "</i> " : "";
+  out += "<b>" + esc(r.year) + "</b>";
+  if (r.volume) { out += ", " + esc(r.volume) + (r.issue ? " (" + esc(r.issue) + ")" : ""); }
+  if (r.pages) { out += ", " + esc(r.pages); }
+  return out;
+}
+function pubHtml(r, t) {
+  var title = titleHtml(r.title);
+  var h = "<li class=\"pub\"><p class=\"pub-title\">" + (r.url ? "<a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + title + "</a>" : title) + "</p>";
+  if (r.authors && r.authors.length) {
+    h += "<p class=\"pub-authors\">" + r.authors.map(function (a) { return a === P.self ? "<b>" + esc(a) + "</b>" : esc(a); }).join(", ") + "</p>";
+  }
+  h += "<p class=\"pub-cite\">" + (r.kind !== "article" ? "<span class=\"kind\">" + esc(t.kinds[r.kind] || t.kinds.other) + "</span>" : "") + citation(r) + "</p>";
+  var links = [];
+  if (r.doi) { links.push("<a href=\"https://doi.org/" + esc(r.doi) + "\" target=\"_blank\" rel=\"noopener\">doi:" + esc(r.doi) + "</a>"); }
+  if (videoByDoi[r.doi]) { links.push("<button type=\"button\" class=\"linkbtn\" data-video=\"" + esc(videoByDoi[r.doi].file) + "\">" + esc(t.video) + "</button>"); }
+  if (codeByDoi[r.doi]) { links.push("<a class=\"code\" href=\"https://github.com/" + esc(GH) + "/" + esc(codeByDoi[r.doi].repo) + "\" target=\"_blank\" rel=\"noopener\">" + esc(t.code) + "</a>"); }
+  if (links.length) { h += "<p class=\"pub-links\">" + links.join("") + "</p>"; }
+  return h + "</li>";
+}
+function visible(r) { return state.more || MAIN_KINDS.indexOf(r.kind) >= 0; }
+function renderYears() {
+  var t = T[state.lang], sel = $("pubYear"), seen = {}, html = "<option value=\"all\">" + esc(t.all) + "</option>";
+  state.items.filter(visible).forEach(function (r) { if (!seen[r.year]) { seen[r.year] = 1; html += "<option value=\"" + r.year + "\">" + r.year + "</option>"; } });
+  sel.innerHTML = html;
+  sel.value = seen[state.year] ? state.year : "all";
+  state.year = sel.value;
+}
+function renderPubs() {
+  var t = T[state.lang];
+  var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  var list = state.items.filter(function (r) {
+    if (!visible(r)) { return false; }
+    if (state.year !== "all" && String(r.year) !== state.year) { return false; }
+    if (!terms.length) { return true; }
+    var hay = (plainText(r.title) + " " + (r.authors || []).join(" ") + " " + r.journal + " " + r.year + " " + r.doi).toLowerCase();
+    return terms.every(function (w) { return hay.indexOf(w) >= 0; });
+  });
+  var html = "", cur = null;
+  list.forEach(function (r) {
+    if (r.year !== cur) { html += (cur === null ? "" : "</ol></section>") + "<section class=\"year\"><h3>" + esc(r.year) + "</h3><ol>"; cur = r.year; }
+    html += pubHtml(r, t);
+  });
+  $("pubList").innerHTML = list.length ? html + "</ol></section>" : "<p class=\"empty\">" + esc(t.none) + "</p>";
+  var years = list.map(function (r) { return r.year; });
+  $("pubCount").textContent = t.count(list.length, years.length ? Math.min.apply(null, years) : 0, years.length ? Math.max.apply(null, years) : 0);
+  $("pubSynced").textContent = P.checked ? t.synced(fmtDate(P.checked)) : "";
+}
+
+/* ------------------------------------------------------------------ videos and code */
+function sortedVideos() {
+  return VIDEOS.slice().sort(function (a, b) {
+    var da = (byDoi[a.doi] || {}).date || "", db = (byDoi[b.doi] || {}).date || "";
+    return da < db ? 1 : da > db ? -1 : 0;
+  });
+}
+function renderVideos() {
+  var t = T[state.lang];
+  $("rail").innerHTML = sortedVideos().map(function (v) {
+    var r = byDoi[v.doi] || {}, label = v[state.lang] || v.en;
+    return "<li class=\"vcard\"><button type=\"button\" data-video=\"" + esc(v.file) + "\" aria-label=\"" + esc(t.play + ": " + label) + "\">" +
+      "<img src=\"assets/posters/" + esc(v.file) + ".jpg\" alt=\"\" loading=\"lazy\" width=\"640\" height=\"800\">" +
+      "<span class=\"vplay\" aria-hidden=\"true\"></span><span class=\"vtime\">" + fmtTime(v.seconds) + "</span></button>" +
+      "<p class=\"vtitle\">" + esc(label) + "</p>" +
+      (r.journal ? "<p class=\"vmeta\" dir=\"ltr\" lang=\"en\">" + esc(r.journal) + ", " + esc(r.year) + "</p>" : "") + "</li>";
+  }).join("");
+}
+function renderCode() {
+  $("codeList").innerHTML = CODE.map(function (c) {
+    var r = byDoi[c.doi] || {};
+    return "<li><a href=\"https://github.com/" + esc(GH) + "/" + esc(c.repo) + "\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\" lang=\"en\">" + esc(c.repo) + "</a>" +
+      "<p>" + esc(c[state.lang] || c.en) + "</p>" +
+      (r.journal ? "<p class=\"cmeta\" dir=\"ltr\" lang=\"en\"><i>" + esc(r.journal) + "</i>, " + esc(r.year) + "</p>" : "") + "</li>";
+  }).join("");
+}
+
+/* ------------------------------------------------------------------ player */
+var dlg = $("player"), pv = $("playerVideo");
+function openVideo(file) {
+  var v = null;
+  VIDEOS.forEach(function (x) { if (x.file === file) { v = x; } });
+  if (!v) { return; }
+  var r = byDoi[v.doi];
+  pv.poster = "assets/posters/" + v.file + ".jpg";
+  pv.src = "assets/video/" + v.file + ".mp4";
+  if (v.width && v.height) { pv.width = v.width; pv.height = v.height; }
+  $("playerTitle").textContent = v[state.lang] || v.en;
+  $("playerLink").href = r && r.url ? r.url : "https://doi.org/" + v.doi;
+  if (typeof dlg.showModal === "function") { if (!dlg.open) { dlg.showModal(); } } else { dlg.setAttribute("open", ""); }
+  var p = pv.play();
+  if (p && p.catch) { p.catch(function () {}); }
+}
+function closeVideo() {
+  if (typeof dlg.close === "function" && dlg.open) { dlg.close(); } else { dlg.removeAttribute("open"); stopVideo(); }
+}
+function stopVideo() { pv.pause(); pv.removeAttribute("src"); pv.load(); }
+dlg.addEventListener("close", stopVideo);
+dlg.addEventListener("click", function (e) { if (e.target === dlg) { closeVideo(); } });
+$("playerClose").addEventListener("click", closeVideo);
+doc.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest("[data-video]") : null;
+  if (b) { openVideo(b.getAttribute("data-video")); }
+});
+
+/* ------------------------------------------------------------------ language */
+function applyLang() {
+  var t = T[state.lang];
+  doc.title = t.title;
+  $("metaDesc").setAttribute("content", t.desc);
+  $("pubSearch").placeholder = t.search;
+  $("pubSearch").setAttribute("aria-label", t.searchLabel);
+  $("pubYear").setAttribute("aria-label", t.yearLabel);
+  $("railPrev").setAttribute("aria-label", t.prev);
+  $("railNext").setAttribute("aria-label", t.next);
+  $("rail").setAttribute("aria-label", t.rail);
+  $("navLinks").setAttribute("aria-label", t.sections);
+  renderYears(); renderPubs(); renderVideos(); renderCode();
+}
+$("langBtn").addEventListener("click", function () {
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  root.lang = state.lang;
+  root.dir = state.lang === "ar" ? "rtl" : "ltr";
+  try { localStorage.setItem("lang", state.lang); } catch (e) {}
+  applyLang();
+});
+
+/* ------------------------------------------------------------------ controls */
+$("pubSearch").addEventListener("input", function (e) { state.q = e.target.value; renderPubs(); });
+$("pubYear").addEventListener("change", function (e) { state.year = e.target.value; renderPubs(); });
+$("pubMore").addEventListener("change", function (e) { state.more = e.target.checked; renderYears(); renderPubs(); });
+
+var rail = $("rail");
+function railStep(dir) {
+  var card = rail.querySelector(".vcard");
+  var step = card ? card.getBoundingClientRect().width + 18 : 280;
+  var sign = root.dir === "rtl" ? -1 : 1;
+  rail.scrollBy({ left: sign * dir * step * 2, behavior: "smooth" });
+}
+$("railPrev").addEventListener("click", function () { railStep(-1); });
+$("railNext").addEventListener("click", function () { railStep(1); });
+rail.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") { rail.scrollBy({ left: 240, behavior: "smooth" }); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { rail.scrollBy({ left: -240, behavior: "smooth" }); e.preventDefault(); }
+});
+
+var nav = $("nav"), menuBtn = $("menuBtn"), navLinks = $("navLinks");
+function onScroll() { nav.classList.toggle("solid", window.scrollY > 40 || navLinks.classList.contains("open")); }
+window.addEventListener("scroll", onScroll, { passive: true });
+menuBtn.addEventListener("click", function () {
+  var open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  onScroll();
+});
+navLinks.addEventListener("click", function (e) {
+  if (e.target.closest && e.target.closest("a")) { navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); onScroll(); }
+});
+
+/* ------------------------------------------------------------------ hero loop
+   The still is the resting state. The loop is added on wide screens only, never on a data-saving
+   connection or when the visitor asks for reduced motion, and it pauses when scrolled away. */
+var hv = $("heroVideo");
+function startHero() {
+  if (!hv || hv.getAttribute("data-on") || !window.matchMedia("(min-width: 761px)").matches) { return; }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var c = navigator.connection;
+  if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) { return; }
+  hv.setAttribute("data-on", "1");
+  hv.addEventListener("playing", function () { hv.classList.add("on"); }, { once: true });
+  hv.src = hv.getAttribute("data-src");
+  var p = hv.play();
+  if (p && p.catch) { p.catch(function () {}); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var q = hv.play(); if (q && q.catch) { q.catch(function () {}); } } else { hv.pause(); }
+      });
+    }, { threshold: 0.05 }).observe(hv);
+  }
+}
+if (doc.readyState === "complete") { startHero(); } else { window.addEventListener("load", startHero); }
+
+/* ------------------------------------------------------------------ live check against ORCID
+   The weekly job rewrites data/publications.js. Between two runs, or if the job is ever paused,
+   the page asks ORCID itself (at most twice a day per visitor) and adds any work that is not in
+   the file yet, with details from Crossref. If either service cannot be reached nothing changes. */
+var LIVE_KEY = "pubs-live-v1";
+function store(v) { try { localStorage.setItem(LIVE_KEY, JSON.stringify(v)); } catch (e) {} }
+function load() { try { return JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); } catch (e) { return null; } }
+function known() {
+  var k = {};
+  state.items.forEach(function (r) { if (r.doi) { k[r.doi] = 1; } k["t:" + plainText(r.title).toLowerCase()] = 1; });
+  (P.hidden || []).forEach(function (d) { k[d] = 1; });
+  return k;
+}
+function addRecords(recs) {
+  var k = known(), added = 0;
+  recs.forEach(function (r) {
+    if ((r.doi && k[r.doi]) || k["t:" + plainText(r.title).toLowerCase()]) { return; }
+    state.items.push(r); added++;
+  });
+  if (added) { sortRecords(state.items); index(); renderYears(); renderPubs(); renderVideos(); renderCode(); }
+}
+function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+async function liveCheck() {
+  if (!P.orcid || !window.fetch) { return; }
+  var saved = load();
+  if (saved && saved.checked === P.checked && saved.items) { addRecords(saved.items); }
+  if (saved && saved.checked === P.checked && Date.now() - saved.at < 12 * 3600 * 1000) { return; }
+  try {
+    var resp = await fetch("https://pub.orcid.org/v3.0/" + P.orcid + "/works", { headers: { Accept: "application/json" } });
+    if (!resp.ok) { return; }
+    var data = await resp.json(), k = known(), fresh = [];
+    var groups = data.group || [];
+    for (var i = 0; i < groups.length; i++) {
+      var raw = rawFromOrcid(groups[i]);
+      if ((raw.doi && k[raw.doi]) || k["t:" + plainText(cleanTitle(raw.orcid_title)).toLowerCase()]) { continue; }
+      if (raw.doi) {
+        try {
+          var cr = await fetch("https://api.crossref.org/works/" + encodeURI(raw.doi));
+          if (cr.ok) { addCrossref(raw, (await cr.json()).message); }
+        } catch (e) {}
+        await sleep(500);
+      }
+      fresh.push(normalize(raw, P.aliases, P.overrides));
+    }
+    var keep = ((saved && saved.checked === P.checked && saved.items) || []).concat(fresh);
+    store({ at: Date.now(), checked: P.checked, items: keep });
+    addRecords(fresh);
+  } catch (e) {}
+}
+
+applyLang();
+onScroll();
+setTimeout(liveCheck, 1200);
+})();
+</script>
+</body>
+</html>

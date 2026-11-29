@@ -1,0 +1,37 @@
+{
+  "site_name": "Ali A. Khairbek research page",
+  "site_url": "https://alikhairbek.github.io",
+  "orcid": "0000-0002-0477-5896",
+  "self_name": "A. A. Khairbek",
+  "author_aliases": [
+    [
+      "khairbek$",
+      "A. A. Khairbek"
+    ],
+    [
+      "badawi$",
+      "M. A. A.-H. Badawi"
+    ],
+    [
+      "alzahrani$",
+      "A. Y. A. Alzahrani"
+    ],
+    [
+      "al[- ]?zaben$",
+      "M. I. Al-Zaben"
+    ],
+    [
+      "moussa$",
+      "S. Ben Moussa"
+    ],
+    [
+      "^R\\. KJ$",
+      "K. J. Rajimon"
+    ],
+    [
+      "^E\\. van$",
+      "R. van Eldik"
+    ]
+  ],
+  "_author_aliases_note": "Each pair is [pattern, name to show]. Patterns are regular expressions, matched without regard to case, in Python and in the page's JavaScript alike."
+}

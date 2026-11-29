@@ -56,6 +56,11 @@ jobs:
         with:
           path: .
 
+      # Right after an upload GitHub does not always list the package yet, and publishing then
+      # fails with "No artifacts named github-pages were found". A short pause avoids that.
+      - name: Wait for the package to be registered
+        run: sleep 20
+
       - name: Publish
         id: deploy
         uses: actions/deploy-pages@v4

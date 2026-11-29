@@ -1,0 +1,58 @@
+# Publishes the site and keeps the publication list current.
+#
+# Runs when the repository changes, every Monday, and on demand (Actions tab > Run workflow).
+# One-time setting it depends on: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: Update publications and publish the site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v6
+
+      # If ORCID or Crossref cannot be reached, the list already in the repository is published as it is.
+      - name: Refresh the publication list from ORCID and Crossref
+        id: refresh
+        continue-on-error: true
+        run: python3 scripts/update_publications.py
+
+      - name: Save the refreshed list in the repository
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.js
+          git commit -m "Update publication list from ORCID"
+          git push
+
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -62,21 +62,34 @@ The video then shows up in the video row and as a "Watch the video" link under i
 
 ## The cover
 
-`assets/img/cover.jpg` is the picture chosen for the cover, stored exactly as it was supplied. Nothing in it is repainted. The motion comes from three things laid over it:
+The cover is the black hole on the white page. `assets/img/cover-source.jpg` is the picture as it
+was supplied (a night sky); the page shows `assets/img/cover-white.jpg`, made from it:
 
-- `assets/video/cover-loop.mp4`, a 12-second seamless loop made from the same picture. Inside the disk and the two lensed arcs the existing texture streams along its own strokes: the far side of the disk to the left, the near side to the right, as a disk turning around the black hole looks from the side. The stars twinkle. The thin ring, the shadow, the glow and every outline stay where they are.
-- a slow roll, approach and float of the whole picture, done in CSS (`roll`, `breathe` and `sway` in `index.html`).
-- visitors who ask their system for reduced motion get the still picture only.
+- the disk and its two lensed arcs keep their own pixels, with their light turned into ink of the
+  same hue on white (bright parts keep their colour, faint parts become pale tints);
+- the shadow inside the ring is kept and taken nearer to black; the ring and the strip of disk
+  crossing it are kept as they are;
+- the sky, its stars and every speck in it are removed, and the disk gets a soft glow made from its
+  own light.
 
-The loop was produced with the scripts in `scripts/cover` (Python with NumPy and OpenCV, then ffmpeg):
+`assets/video/cover-white-loop.mp4` is a 12-second seamless loop laid over the middle of the
+picture: the texture of the disk and arcs streams along its own strokes (the far side to the left,
+the near side to the right, as a disk turning around the black hole looks from the side). Each
+frame is put on white with the same masks as the still, so the two match. The whole picture also
+slowly rolls, approaches and floats (`roll`, `breathe` and `sway` in `index.html`). Visitors who ask
+their system for reduced motion see the still only.
+
+Both files are made by the scripts in `scripts/cover` (Python with NumPy and OpenCV, and ffmpeg):
 
 ```
-python3 scripts/cover/geom.py assets/img/cover.jpg work
-python3 scripts/cover/animate.py assets/img/cover.jpg work/geom.json work --gamma 0.45 --shift 108 --raw work/frames.rgb
-ffmpeg -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 30 -i work/frames.rgb -an -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -crf 21 -profile:v high -level 4.0 -g 90 -x264-params aq-mode=3:aq-strength=0.9 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart assets/video/cover-loop.mp4
+python3 scripts/cover/make_white.py assets/img/cover-source.jpg work
+cp work/cover-white.jpg assets/img/ && cp work/cover-white-loop.mp4 assets/video/
 ```
 
-The position of the loop over the picture and the centre of the black hole are written as percentages in the `.stage` rules of `index.html`. They belong to this picture; another picture needs its own.
+`make_white.py` measures the picture (`geom.py`), renders the moving disk (`animate.py`) and puts
+every frame on white (`whiten.py`). The position of the loop over the picture and the centre of
+the black hole are written as percentages in the `.stage` rules of `index.html`. They belong to
+this picture; another picture needs its own.
 
 ## One-time setting on GitHub
 
@@ -94,7 +107,7 @@ data/publications.js          generated; do not edit by hand
 data/extras.js                videos and code links
 data/overrides.json           corrections applied on top of ORCID, Crossref and Web of Science
 scripts/update_publications.py, scripts/config.json
-scripts/cover/                how the cover loop was made from the cover picture
+scripts/cover/                how the white cover and its loop are made from the source picture
 assets/img, assets/posters, assets/video, assets/fonts
 .github/workflows/site.yml    weekly update and publishing
 ```

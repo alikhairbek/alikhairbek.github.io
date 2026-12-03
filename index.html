@@ -22,9 +22,10 @@ var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr"})();
 </script>
 <style>
 /* ------------------------------------------------------------------ plan
-   A white page. The one dark thing on it is the black-hole picture, set as it is in a rounded
-   frame at the top, with the name under it; everything else is typography on white. Accent
-   colours are blackbody colours at the temperatures named below, darkened so they read as ink. Latin names and headings in Jost, Latin reading text in STIX Two (the face of
+   A white page. At the top the black hole floats on it: the cover picture with its night sky taken
+   away, the disk's light turned into ink and a soft glow around it, and the name under it.
+   Everything else is typography on white. Accent colours are blackbody colours at the
+   temperatures named below, darkened so they read as ink. Latin names and headings in Jost, Latin reading text in STIX Two (the face of
    scientific journals); Arabic headings in Times New Roman, Arabic reading text in Noto Naskh.
    The name is centred under the black hole; below it content is start-aligned on one measure and
    publication years hang in the margin. */
@@ -94,18 +95,18 @@ html[lang="ar"] .lang-btn{font-size:1rem}
 
 /* ------------------------------------------------------------------ hero */
 .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(520px,100svh,1080px);padding-block:4.9rem clamp(1.8rem,4.5svh,3.6rem);overflow:hidden;background:var(--void)}
-.hero-media{--r:clamp(14px,1.6vw,22px);position:relative;z-index:-2;flex:1 1 0;min-height:12rem;container-type:size;width:min(100% - 2*var(--gutter),84rem);margin:0 auto clamp(1.5rem,3.6svh,2.6rem);border-radius:var(--r);overflow:hidden;clip-path:inset(0 round var(--r));background:#000}
-/* The stage is the cover picture at its own proportions, exactly as uploaded. It is placed so that
-   the centre of the black hole (49.18% across, 51.79% down) sits in the middle of the frame, and
-   sized so that the whole disk fits. The loop covers the middle of the picture
-   only (the part that moves) and fades into the still at its rim. */
+.hero-media{position:relative;z-index:-2;flex:1 1 0;min-height:12rem;container-type:size}
+/* The stage is the cover picture at its own proportions, on white (scripts/cover/make_white.py).
+   It is placed so that the centre of the black hole (49.18% across, 51.79% down) sits in the
+   middle of the free space above the name, and sized so that the whole disk fits. Its edges are
+   pure white, so the slow drift never shows them. The loop covers the middle of the picture only
+   (the part that moves) and fades into the still at its rim. */
 .stage{--w:min(222vw,285svh);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:2621/874;margin:calc(var(--w)*-.17268) 0 0 calc(var(--w)*-.49184);transform-origin:49.184% 51.785%}
 @supports (width:1cqw){.stage{--w:min(222cqw,550cqh)}}
 .stage img,.stage video{position:absolute;display:block;max-width:none}
 .stage img{inset:0;width:100%;height:100%}
 .stage video{left:24.7997%;top:10.5263%;width:48.8363%;height:82.3799%;opacity:0;transition:opacity 2.4s ease;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 82%,transparent 100%)}
 .stage video.on{opacity:1}
-.stage::after{content:"";position:absolute;inset:-1px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,0) 72%,#000 99%)}
 .hero-text{display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero h1{margin:0 0 clamp(.5rem,1.5svh,1rem);font:300 clamp(2.7rem,min(7.4vw,10.4svh),6rem)/1.04 var(--font-display);letter-spacing:-.022em;color:var(--t6500);text-wrap:balance}
 html[lang="ar"] .hero h1{font-weight:400;line-height:1.3;letter-spacing:0;font-size:clamp(2.7rem,min(7vw,9.4svh),5.4rem)}
@@ -310,8 +311,8 @@ footer p{margin:0}
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <div class="stage">
-      <img src="assets/img/cover.jpg" width="2621" height="874" alt="" fetchpriority="high" decoding="async">
-      <video id="heroVideo" muted loop playsinline preload="none" width="1280" height="720" data-src="assets/video/cover-loop.mp4"></video>
+      <img src="assets/img/cover-white.jpg" width="2621" height="874" alt="" fetchpriority="high" decoding="async">
+      <video id="heroVideo" muted loop playsinline preload="none" width="1280" height="720" data-src="assets/video/cover-white-loop.mp4"></video>
     </div>
   </div>
   <div class="wrap hero-text">

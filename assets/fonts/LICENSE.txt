@@ -2,6 +2,5 @@ The fonts in this folder are distributed under the SIL Open Font License, Versio
 (https://openfontlicense.org). They are unmodified subsets taken from the Fontsource packages.
 
 Jost               Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
-Reem Kufi          Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi)
 STIX Two Text      Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
 Noto Naskh Arabic  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)

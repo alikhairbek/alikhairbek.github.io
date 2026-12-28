@@ -239,13 +239,22 @@ html[lang="ar"] .code-list p{line-height:1.8}
 .more{margin:1.8rem 0 0;font:400 1rem/1.4 var(--font-ui)}
 
 /* service */
-.service{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,3.5rem) clamp(2rem,6vw,5.5rem)}
+.service{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.6rem,6vw,4rem)}
+.service .members ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem clamp(1.5rem,4vw,3rem)}
 .service h3{margin:0 0 .9rem;font:400 1.5rem/1.25 var(--font-display);color:var(--t4500)}
 html[lang="ar"] .service h3{font-size:1.7rem;line-height:1.5}
 .service ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 .service li small{display:block;font:400 .9rem/1.4 var(--font-ui);color:var(--dim)}
-.journals{columns:2;column-gap:2rem;display:block!important}
-.journals li{break-inside:avoid;margin-bottom:.55rem;line-height:1.4}
+.review-sum,.review-also{margin:0;max-width:42rem;line-height:1.55}
+.review-sum{margin-bottom:1.3rem}
+.service .review-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem clamp(1.5rem,4vw,3rem)}
+.review-list li{line-height:1.4}
+.review-also{margin-top:1.5rem}
+.review-src{margin:1rem 0 0;max-width:42rem;font:400 .9rem/1.55 var(--font-ui);color:var(--dim)}
+.review-src:empty{display:none}
+.review-links{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.6rem 0 0;font:400 .92rem/1.4 var(--font-ui)}
+html[lang="ar"] .review-sum,html[lang="ar"] .review-also{line-height:1.85}
+html[lang="ar"] .review-src,html[lang="ar"] .review-links{font-size:1rem;line-height:1.8}
 
 /* links */
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem clamp(1.5rem,4vw,3rem)}
@@ -273,7 +282,8 @@ footer p{margin:0}
   .nav-links.open{display:flex}
   .nav-links a{padding:.8rem 0;border-top:1px solid var(--line)}
   .menu-btn{display:inline-block}
-  .themes,.service,.code-list{grid-template-columns:minmax(0,1fr)}
+  .themes,.code-list,.service .members ul{grid-template-columns:minmax(0,1fr)}
+  .service .review-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
@@ -283,7 +293,7 @@ footer p{margin:0}
   .portrait{max-width:11rem}
   .year{grid-template-columns:minmax(0,1fr)}
   .year h3{position:static;padding:1.2rem 0 .8rem;font-size:2.1rem}
-  .journals{columns:1}
+  .service .review-list{grid-template-columns:minmax(0,1fr)}
   .player video{max-height:66svh}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage video{display:none}.vcard img{transition:none}}
@@ -464,7 +474,7 @@ footer p{margin:0}
   <div class="wrap">
     <h2><span class="en">Memberships and peer review</span><span class="ar">العضويات والتحكيم العلمي</span></h2>
     <div class="service">
-      <div>
+      <div class="members">
         <h3><span class="en">Memberships</span><span class="ar">العضويات</span></h3>
         <ul>
           <li><span class="en">Member of the Royal Society of Chemistry (MRSC)</span><span class="ar">عضو الجمعية الملكية للكيمياء (MRSC)</span>
@@ -475,20 +485,15 @@ footer p{margin:0}
             <small><span class="en">Membership valid until 31 December 2026.</span><span class="ar">العضوية سارية حتى 31 ديسمبر 2026.</span></small></li>
         </ul>
       </div>
-      <div>
-        <h3><span class="en">Reviewer for</span><span class="ar">محكّم لدى</span></h3>
-        <ul class="journals" lang="en">
-          <li><i>Inorganic Chemistry</i></li>
-          <li><i>New Journal of Chemistry</i></li>
-          <li><i>Digital Discovery</i></li>
-          <li><i>Journal of Molecular Modeling</i></li>
-          <li><i>Structural Chemistry</i></li>
-          <li><i>Machine Learning</i></li>
-          <li><i>Computational and Theoretical Chemistry</i></li>
-          <li><i>Materials Today Communications</i></li>
-          <li><i>Results in Chemistry</i></li>
-          <li><i>Heliyon</i></li>
-        </ul>
+      <div class="reviews">
+        <h3><span class="en">Peer review</span><span class="ar">التحكيم العلمي</span></h3>
+        <p class="review-sum" id="reviewSum"><span class="en">Verified reviews are listed on ORCID and on Web of Science.</span><span class="ar">المراجعات الموثَّقة مدرجة في ORCID وفي Web of Science.</span></p>
+        <ul class="review-list" id="reviewList"></ul>
+        <p class="review-also" id="reviewAlso" hidden></p>
+        <p class="review-src" id="reviewSrc"></p>
+        <p class="review-links">
+          <a href="https://orcid.org/0000-0002-0477-5896" target="_blank" rel="noopener"><span class="en">Reviews on ORCID</span><span class="ar">المراجعات على ORCID</span></a>
+          <a href="https://www.webofscience.com/wos/author/record/ABI-6624-2020" target="_blank" rel="noopener"><span class="en">Reviews on Web of Science</span><span class="ar">المراجعات على Web of Science</span></a></p>
       </div>
     </div>
   </div>
@@ -514,7 +519,7 @@ footer p{margin:0}
 
 <footer>
   <div class="wrap">
-    <p><span class="en">© 2026 Ali A. Khairbek. The publication list updates itself from ORCID every week.</span><span class="ar">© 2026 علي خيربك. تتحدّث قائمة المنشورات تلقائيًا من ORCID كل أسبوع.</span></p>
+    <p><span class="en">© 2026 Ali A. Khairbek. The publication list and the peer-review record update themselves every day from ORCID and Web of Science.</span><span class="ar">© 2026 علي خيربك. تتحدّث قائمة المنشورات وسجلّ التحكيم تلقائيًا كل يوم من ORCID وWeb of Science.</span></p>
   </div>
 </footer>
 
@@ -535,7 +540,7 @@ footer p{margin:0}
 
 /*<pure>*/
 /* The same clean-up rules as scripts/update_publications.py, so a paper that the page finds on
-   ORCID before the weekly update has run looks exactly like the rest of the list. */
+   ORCID before the daily update has run looks exactly like the rest of the list. */
 var ROMAN = "(?:0|I{1,3}|IV|V|VI{0,3}|IX|X)";
 var MAIN_KINDS = ["article", "chapter", "conference"];
 var ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
@@ -709,6 +714,14 @@ var T = {
       return s;
     },
     wos: "Web of Science", cited: function (n) { return n === 1 ? "cited once" : "cited " + n + " times"; },
+    reviewSum: function (n, j, a, b) {
+      return n + " verified " + (n === 1 ? "review" : "reviews") + " of manuscripts for " + j + (j === 1 ? " journal" : " journals") +
+        (a ? (a === b ? ", in " + a : ", " + a + " to " + b) : "") + ".";
+    },
+    reviewItem: function (n, a, b) { return n + (n === 1 ? " review" : " reviews") + (a ? (a === b ? ", " + a : ", " + a + " to " + b) : ""); },
+    reviewNone: "Verified reviews are listed on ORCID and on Web of Science.",
+    reviewer: "Reviewer for ", alsoReviewer: "Also a reviewer for ", comma: ", ", and: " and ", stop: ".",
+    reviewSrc: function (d) { return "Each review is verified by the journal's publisher or by Web of Science. The record is read from ORCID every day" + (d ? ", most recently on " + d : "") + "."; },
     video: "Watch the video", code: "Code", play: "Play video", prev: "Previous videos", next: "Next videos", rail: "Videos", sections: "Sections",
     kinds: { chapter: "Book chapter", preprint: "Preprint", cover: "Journal cover", correction: "Correction", book: "Book", conference: "Conference paper", other: "Other" },
     locale: "en-GB"
@@ -729,6 +742,14 @@ var T = {
       return s;
     },
     wos: "Web of Science", cited: function (n) { return "عدد الاستشهادات: " + n; },
+    reviewSum: function (n, j, a, b) {
+      return "عدد المراجعات الموثَّقة: " + n + "، لأبحاث مقدَّمة إلى " + arJournals(j) +
+        (a ? (a === b ? "، سنة " + a : "، من " + a + " إلى " + b) : "") + ".";
+    },
+    reviewItem: function (n, a, b) { return "عدد المراجعات: " + n + (a ? (a === b ? "، سنة " + a : "، من " + a + " إلى " + b) : ""); },
+    reviewNone: "المراجعات الموثَّقة مدرجة في ORCID وفي Web of Science.",
+    reviewer: "محكّم لدى: ", alsoReviewer: "محكّم أيضًا لدى: ", comma: "، ", and: " و", stop: ".",
+    reviewSrc: function (d) { return "كل مراجعة موثَّقة من ناشر المجلة أو من Web of Science، ويُقرأ السجلّ من ORCID كل يوم" + (d ? "، وآخر قراءة كانت في " + d : "") + "."; },
     video: "شاهد الفيديو", code: "الكود", play: "شغّل الفيديو", prev: "الفيديوهات السابقة", next: "الفيديوهات التالية", rail: "الفيديوهات", sections: "الأقسام",
     kinds: { chapter: "فصل في كتاب", preprint: "مسودة بحثية", cover: "غلاف مجلة", correction: "تصويب", book: "كتاب", conference: "ورقة مؤتمر", other: "أخرى" },
     locale: "ar-u-nu-latn"
@@ -808,6 +829,30 @@ function renderPubs() {
   $("pubSynced").textContent = P.checked ? t.synced(fmtDate(P.checked), P.wos) : "";
 }
 
+/* ------------------------------------------------------------------ peer review
+   P.reviews is written each day from ORCID: journals and years only, never the manuscripts. */
+function arJournals(n) {
+  if (n === 1) { return "مجلة واحدة"; }
+  if (n === 2) { return "مجلتين"; }
+  return n + (n % 100 >= 3 && n % 100 <= 10 ? " مجلات" : " مجلة");
+}
+function journalNames(names, t) {
+  var parts = names.map(function (n) { return "<i dir=\"ltr\" lang=\"en\">" + esc(n) + "</i>"; });
+  return parts.length < 2 ? parts.join("") : parts.slice(0, -1).join(t.comma) + t.and + parts[parts.length - 1];
+}
+function renderReviews() {
+  var t = T[state.lang], R = P.reviews || {}, list = R.journals || [], also = R.also || [];
+  if (!$("reviewSum")) { return; }
+  $("reviewSum").textContent = list.length ? t.reviewSum(R.total, list.length, R.from, R.to) : t.reviewNone;
+  $("reviewList").innerHTML = list.map(function (j) {
+    return "<li><i dir=\"ltr\" lang=\"en\">" + esc(j.title) + "</i><small>" + esc(t.reviewItem(j.n, j.from, j.to)) + "</small></li>";
+  }).join("");
+  var al = $("reviewAlso");
+  al.hidden = !also.length;
+  al.innerHTML = also.length ? esc(list.length ? t.alsoReviewer : t.reviewer) + journalNames(also, t) + t.stop : "";
+  $("reviewSrc").textContent = list.length ? t.reviewSrc(P.checked ? fmtDate(P.checked) : "") : "";
+}
+
 /* ------------------------------------------------------------------ videos and code */
 function sortedVideos() {
   return VIDEOS.slice().sort(function (a, b) {
@@ -875,7 +920,7 @@ function applyLang() {
   $("railNext").setAttribute("aria-label", t.next);
   $("rail").setAttribute("aria-label", t.rail);
   $("navLinks").setAttribute("aria-label", t.sections);
-  renderYears(); renderPubs(); renderVideos(); renderCode();
+  renderYears(); renderPubs(); renderVideos(); renderCode(); renderReviews();
 }
 $("langBtn").addEventListener("click", function () {
   state.lang = state.lang === "ar" ? "en" : "ar";
@@ -943,7 +988,7 @@ function startHero() {
 if (doc.readyState === "complete") { startHero(); } else { window.addEventListener("load", startHero); }
 
 /* ------------------------------------------------------------------ live check against ORCID
-   The weekly job rewrites data/publications.js. Between two runs, or if the job is ever paused,
+   The daily job rewrites data/publications.js. Between two runs, or if the job is ever paused,
    the page asks ORCID itself (at most twice a day per visitor) and adds any work that is not in
    the file yet, with details from Crossref. If either service cannot be reached nothing changes. */
 var LIVE_KEY = "pubs-live-v1";

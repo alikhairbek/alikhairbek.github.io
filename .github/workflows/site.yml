@@ -1,6 +1,6 @@
-# Publishes the site and keeps the publication list current.
+# Publishes the site and keeps the publication list and the peer-review record current.
 #
-# Runs when the repository changes, every Monday, and on demand (Actions tab > Run workflow).
+# Runs when the repository changes, every day, and on demand (Actions tab > Run workflow).
 # One-time setting it depends on: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 name: Update publications and publish the site
 
@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 4 * * 1"
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,21 +32,34 @@ jobs:
 
       # If ORCID or Crossref cannot be reached, the list already in the repository is published as it is.
       # WOS_API_KEY is optional. Without it Web of Science is read through ORCID only.
-      - name: Refresh the publication list from ORCID, Crossref and Web of Science
+      - name: Refresh publications and peer reviews from ORCID, Crossref and Web of Science
         id: refresh
         continue-on-error: true
         env:
           WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
         run: python3 scripts/update_publications.py
 
-      - name: Save the refreshed list in the repository
+      - name: Save the refreshed data in the repository
         if: steps.refresh.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/publications.js
-          git commit -m "Update publication list"
+          git commit -m "Update publications and peer reviews"
           git push
+
+      # GitHub stops the schedule of a public repository after 60 days without a commit. When
+      # nothing has changed for 45 days, an empty commit keeps the daily update running.
+      - name: Keep the daily schedule alive
+        if: github.event_name == 'schedule' && steps.refresh.outputs.changed != 'true'
+        run: |
+          idle=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$idle" -gt $(( 45 * 86400 )) ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep the daily update running"
+            git push
+          fi
 
       - name: Prepare GitHub Pages
         uses: actions/configure-pages@v5

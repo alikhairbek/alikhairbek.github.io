@@ -1,0 +1,21 @@
+{
+  "_how_to_use": "Settings for the peer-review list. The reviews themselves are read from ORCID every day, so nothing here needs changing when a new review is verified.",
+  "_also_reviewed_for": "Journals shown in the line 'Also a reviewer for'. A journal leaves that line by itself as soon as ORCID has a verified review for it.",
+  "also_reviewed_for": [
+    "Inorganic Chemistry",
+    "Structural Chemistry",
+    "Machine Learning",
+    "RSC Advances"
+  ],
+  "_journals": "Corrections by ISSN. \"title\" replaces the name Crossref gives. \"same_as\" counts the reviews filed under one ISSN with those of another ISSN of the same journal.",
+  "journals": {
+    "0133-1736": {
+      "same_as": "1878-5204",
+      "note": "Springer still files reviews for Reaction Kinetics, Mechanisms and Catalysis under the ISSN of Reaction Kinetics and Catalysis Letters, the journal's earlier name"
+    },
+    "1878-5204": {
+      "title": "Reaction Kinetics, Mechanisms and Catalysis",
+      "note": "Crossref drops the comma"
+    }
+  }
+}
